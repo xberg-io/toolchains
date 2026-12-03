@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [1.25.0] - 2026-12-03
+
+### Changed
+
+- alef 0.133.1: the generated Go `cmd/setup` strips terminal escape sequences and control bytes from
+  `native-static-libs.txt` before building `#cgo LDFLAGS`, so a binding builds against an archive whose recorded
+  linker flags end in a color reset (liter-llm 2.8.0 shipped such archives on every platform). `alef publish build`
+  records clean flags as well.
+
 ## [1.24.1] - 2026-11-27
 
 ### Fixed
