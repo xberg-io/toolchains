@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.27.0] - 2026-12-09
+
+### Changed
+
+- node 26.15.0, pnpm 12.28.0, uv 0.13.13, maven 3.10.2, ruby 4.0.10, dotnet 11.0.101, sccache 0.21.0,
+  cargo-deny 0.22.3, cargo-llvm-cov 0.9.4, gh 2.106.1, helm 4.3.3 and aws-cli 2.43.4.
+
 ## [1.26.0] - 2026-12-09
 
 ### Changed
