@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [1.26.0] - 2026-12-09
+
+### Changed
+
+- alef 0.135.5: Rustler and magnus deref-clone (or lock-clone) an `Arc<T>` tagged-enum field; PyO3 binds `bytes`
+  arguments through a borrowed wrapper; and FFI, Go and Java decode a named result byte field by field instead of
+  crossing one whole-result JSON.
+- poly 0.38.0, adrlint 0.5.4, node 26.14.0, pnpm 12.25.1, gradle 9.9.3, rust 1.100.1, cargo-deny 0.22.2,
+  opentofu 1.13.11 and aws-cli 2.42.7.
+
 ## [1.25.0] - 2026-12-03
 
 ### Changed
