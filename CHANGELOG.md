@@ -1,6 +1,11 @@
 # Changelog
 
-## [Unreleased]
+## [1.27.3] - 2026-12-10
+
+### Changed
+
+- alef 0.135.13: a PHP structural newtype (a one-field tuple struct) gets a valid constructor parameter name
+  instead of `0: &Child`, so the generated extension crate compiles ([xberg-io/alef#1082](https://github.com/xberg-io/alef/issues/1082)).
 
 ## [1.27.2] - 2026-12-10
 
