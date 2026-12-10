@@ -2,16 +2,17 @@
 
 ## [Unreleased]
 
-## [1.27.1] - 2026-12-09
+## [1.27.2] - 2026-12-10
 
 ### Changed
 
-- alef 0.135.8: a `Vec<u8>` map value decodes at every nesting depth, an optional Go map result is assigned by
+- alef 0.135.12: a `Vec<u8>` map value decodes at every nesting depth, an optional Go map result is assigned by
   value, the Python, Ruby, WASM, PHP, Go, Java and C# bindings stop copying getter results, config trees and
   result JSON, a WASM constructor moves an optional field out of the copy-on-write mirror instead of through the
   wrapper's `Deref`, and three consumer compile breaks are fixed: the Elixir batch list decode formats a
   `rustler::Error` with `Debug`, a PyO3 optional host-param field is mapped over its `Option`, and a
-  `bytes::Bytes` field passes through `Vec<u8>` at the leaf.
+  `bytes::Bytes` field passes through `Vec<u8>` at the leaf. PHP view-cache initializers follow field
+  declaration order, so regeneration is deterministic, and a host-facing struct helper no longer appends a needless `Default` trailer.
 
 ## [1.27.0] - 2026-12-09
 
