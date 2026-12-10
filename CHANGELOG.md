@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.27.5] - 2026-12-10
+
+### Changed
+
+- alef 0.135.15: a Java `Option<Vec<u8>>` field's accessor declares the `out_len` parameter the FFI emits, so
+  the decoder no longer throws `WrongMethodTypeException` ([xberg-io/alef#1090](https://github.com/xberg-io/alef/issues/1090)),
+  and `alef verify` models the repo-root formatter pass `alef all` ends with, so a formatter whose output
+  depends on the working directory no longer reports drift no rerun can clear
+  ([xberg-io/alef#1087](https://github.com/xberg-io/alef/issues/1087)).
+
 ## [1.27.4] - 2026-12-10
 
 ### Changed
