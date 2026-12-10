@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.27.4] - 2026-12-10
+
+### Changed
+
+- alef 0.135.14: a PHP positional (tuple-struct) field is exposed under its raw `_0` property name in the prop
+  attribute, the stub declaration and the kwargs list, so a generated stub parses instead of declaring
+  `public readonly T $0;` ([xberg-io/alef#1086](https://github.com/xberg-io/alef/issues/1086)).
+
 ## [1.27.3] - 2026-12-10
 
 ### Changed
