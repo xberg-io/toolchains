@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.27.6] - 2026-12-11
+
+### Changed
+
+- alef 0.135.16: `alef verify` runs the repo-root formatter pass only where the root's discovery reaches a path, so
+  a repository that excludes `e2e/**` or `test_apps/**` no longer reports drift for files `alef all` leaves alone
+  ([xberg-io/alef#1087](https://github.com/xberg-io/alef/issues/1087)).
+
 ## [1.27.5] - 2026-12-10
 
 ### Changed
