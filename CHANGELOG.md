@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.27.7] - 2026-12-11
+
+### Changed
+
+- alef 0.135.17: the Elixir E2E generator renders a declared enum-list field as atoms, so a generated
+  `%ProcessConfig{features: [...]}` reaches the NIF's `Vec<Enum>` decoder ([xberg-io/alef#1093](https://github.com/xberg-io/alef/issues/1093)).
+
 ## [1.27.6] - 2026-12-11
 
 ### Changed
