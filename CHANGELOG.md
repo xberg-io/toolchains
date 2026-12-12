@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.27.8] - 2026-12-12
+
+### Changed
+
+- alef 0.135.19: a PyO3 cached getter guards `None` for an optional list or map field
+  ([#1096](https://github.com/xberg-io/alef/pull/1096)); a Python `bytes` field accepts a list or anything
+  `bytes()` takes ([#1097](https://github.com/xberg-io/alef/pull/1097)); the Rustler decoder and constructor seed
+  an absent field from the core default
+  ([#1098](https://github.com/xberg-io/alef/pull/1098)); the kotlin-android e2e stub returns the nullable
+  write-back document ([#1099](https://github.com/xberg-io/alef/pull/1099)); a Ruby e2e top-level `bytes`
+  argument is a binary String ([#1100](https://github.com/xberg-io/alef/pull/1100)); an Elixir struct literal
+  renders IR-declared unit-enum fields as atoms
+  ([#1101](https://github.com/xberg-io/alef/pull/1101)).
+- alef 0.135.18 (skipped by a baseline that stayed on 0.135.17): the FFI `has_<field>` accessor reports the
+  invalid handle instead of a bare sentinel
+  ([#1093](https://github.com/xberg-io/alef/issues/1093)); the Go e2e stub takes the write-back DTO by pointer
+  ([#1094](https://github.com/xberg-io/alef/issues/1094)); the wasm e2e app links its local package so its lock
+  can refresh ([#1092](https://github.com/xberg-io/alef/issues/1092)).
+
 ## [1.27.7] - 2026-12-11
 
 ### Changed
