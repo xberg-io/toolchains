@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.27.9] - 2026-12-13
+
+### Changed
+
+- alef 0.135.21: the FFI crate's manifest takes `[crates.ffi.extra_dependencies]`, so a binding can pin exact tokio
+  features instead of the scaffold's `full` ([#1102](https://github.com/xberg-io/alef/issues/1102)); a Rustler DTO
+  parameter accepts a serialized request again while keeping the native term first
+  ([#1104](https://github.com/xberg-io/alef/issues/1104) follow-up).
+
 ## [1.27.8] - 2026-12-12
 
 ### Changed
