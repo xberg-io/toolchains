@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.27.11] - 2026-12-13
+
+### Changed
+
+- uv 0.13.15 and cargo-zigbuild 0.25.0, applied from the Renovate proposal ([#42](https://github.com/xberg-io/toolchains/pull/42)).
+
+### Fixed
+
+- This repository's own `mise.toml` still pinned python 3.15.2 while the baseline says 3.15.3, so
+  `toolchains.py check --baseline baseline.toml` failed its own CI.
+
 ## [1.27.10] - 2026-12-13
 
 ### Fixed
