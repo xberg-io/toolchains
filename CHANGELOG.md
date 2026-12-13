@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.27.10] - 2026-12-13
+
+### Fixed
+
+- `mise.lock` was not refreshed by the 1.27.9 baseline bump: python stayed locked to the 3.15.2 download URL under the
+  3.15.3 name, so `mise install --locked` (and this repository's own CI) refused to install it.
+
 ## [1.27.9] - 2026-12-13
 
 ### Changed
