@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.27.12] - 2026-12-14
+
+### Changed
+
+- alef 0.135.22 (the csharp coverage fixture fix; no generator change).
+
 ## [1.27.11] - 2026-12-13
 
 ### Changed
