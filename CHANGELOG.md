@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.27.13] - 2026-12-14
+
+### Changed
+
+- alef 0.135.23 (Swift e2e string assertions on a Codable `Json` field).
+
 ## [1.27.12] - 2026-12-14
 
 ### Changed
