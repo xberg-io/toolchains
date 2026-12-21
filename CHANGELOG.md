@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.27.14] - 2026-12-21
+
+### Changed
+
+- alef 0.135.24, node 26.15.1, pnpm 12.30.1, uv 0.14.0, sccache 0.22.0, cargo-nextest 0.9.154, cargo-zigbuild 0.25.1,
+  wasm-pack 0.15.2, gh 2.108.0, yq 4.55.1, opentofu 1.13.12 and aws-cli 2.44.5.
+- The `governance-check` and `plugin` task sets move to the matching tool versions.
+
+### Fixed
+
+- This repository's own `mise.toml` still pinned node 26.15.0 while the baseline says 26.15.1, so
+  `toolchains.py check --baseline baseline.toml` failed its own CI.
+
 ## [1.27.13] - 2026-12-14
 
 ### Changed
