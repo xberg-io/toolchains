@@ -11,7 +11,7 @@ run = "alef snippets check"
 
 ["alef:verify"]
 description = "Check Alef-generated files are up to date"
-run = "alef verify --exit-code"
+run = "alef verify"
 
 ["alef:verify:strict"]
 description = "Run alef verify and fail on drifted frozen paths too"

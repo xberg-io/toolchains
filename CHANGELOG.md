@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.27.15] - 2026-12-23
+
+### Changed
+
+- alef 1.0.2.
+
+### Fixed
+
+- The `alef` task set no longer passes `verify --exit-code`, which alef 1.0 removed.
+
 ## [1.27.14] - 2026-12-21
 
 ### Changed
