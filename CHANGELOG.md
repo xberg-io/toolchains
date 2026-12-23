@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- `rust-test` task set: `rust:test` runs cargo-nextest and then the doctests, with the org nextest defaults shipped
+  as a tool config.
+
 ## [1.27.14] - 2026-12-21
 
 ### Changed

@@ -1,0 +1,15 @@
+# Org nextest defaults, loaded as a tool config beneath the repository's .config/nextest.toml.
+# Retries stay at 0. A repository that needs one adds a per-test override naming the issue; the retried test is
+# then reported as flaky.
+
+[profile.default]
+# Reported as slow after 60s, killed after 10 minutes: a hung test fails instead of hanging the job.
+slow-timeout = { period = "60s", terminate-after = 10 }
+
+[profile.ci]
+fail-fast = false
+failure-output = "immediate-final"
+final-status-level = "slow"
+
+[profile.ci.junit]
+path = "junit.xml"
