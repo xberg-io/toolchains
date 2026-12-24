@@ -15,10 +15,10 @@ shared_config="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/nextest.toml"
 # A tool config ranks below the repository's .config/nextest.toml, so a repository can override any setting.
 cargo nextest run --tool-config-file "org:$shared_config" "${nextest_selection[@]}" "$@"
 case "${RUST_DOCTESTS:-true}" in
-  true) cargo test --doc "${doctest_selection[@]}" ;;
-  false) echo "doctests skipped (RUST_DOCTESTS=false)" ;;
-  *)
-    echo "RUST_DOCTESTS must be true or false, not '$RUST_DOCTESTS'" >&2
-    exit 2
-    ;;
+true) cargo test --doc "${doctest_selection[@]}" ;;
+false) echo "doctests skipped (RUST_DOCTESTS=false)" ;;
+*)
+  echo "RUST_DOCTESTS must be true or false, not '$RUST_DOCTESTS'" >&2
+  exit 2
+  ;;
 esac
