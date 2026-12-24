@@ -716,6 +716,7 @@ class RealTaskSetsTest(unittest.TestCase):
             "bats-suite/scripts.sh",
             "deps-refresh/refresh.sh",
             "governance/hooks-install.sh",
+            "rust-test/test.sh",
         ]
         shipped = sorted(p.relative_to(self.sets_dir).as_posix() for p in self.sets_dir.rglob("*.sh"))
 
@@ -723,6 +724,19 @@ class RealTaskSetsTest(unittest.TestCase):
         for path in shipped:
             with self.subTest(executable=path):
                 self.assertTrue(os.access(self.sets_dir / path, os.X_OK))
+
+    def test_toml_files_in_a_set_ship_as_data(self) -> None:
+        files = toolchains.expected_shared_files(
+            toolchains.resolve_sets(self.sets_dir, ("rust-test",))[0],
+            toolchains.TaskConfig(("rust-test",), {}, None),
+            "v0",
+        )
+
+        modes = {Path(path).name: mode for path, (_, mode) in files.items()}
+        self.assertEqual(modes["nextest.toml"], 0o644)
+        self.assertEqual(modes["test.sh"], 0o755)
+        content = next(data for path, (data, _) in files.items() if path.endswith("nextest.toml"))
+        self.assertEqual(sorted(tomllib.loads(content.decode())["profile"]), ["ci", "default"])
 
 
 def required_tasks(path: Path) -> list[str]:
@@ -881,6 +895,54 @@ class MiseValidatesTaskSetsTest(unittest.TestCase):
 
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.calls.read_text().splitlines(), ["cargo update"])
+
+    def test_rust_test_runs_nextest_then_doctests_on_the_env_selection(self) -> None:
+        self.stub("cargo")
+        repo = self.scratch_repo("rust-test", "rust-test")
+        config = f"org:{repo}/mise-tasks/.shared/rust-test/nextest.toml"
+
+        for args, env in (
+            (["run", "rust:test"], {}),
+            (["run", "rust:test", "--", "name"], {"RUST_TEST_ARGS": "--workspace --features a,b"}),
+            (["run", "rust:test"], {"RUST_TEST_ARGS": "-p a --no-tests pass", "RUST_DOCTEST_ARGS": "-p a"}),
+        ):
+            result = self.mise(repo, *args, **env)
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+        self.assertEqual(
+            self.calls.read_text().splitlines(),
+            [
+                f"cargo nextest run --tool-config-file {config} --workspace",
+                "cargo test --doc --workspace",
+                f"cargo nextest run --tool-config-file {config} --workspace --features a,b name",
+                "cargo test --doc --workspace --features a,b",
+                f"cargo nextest run --tool-config-file {config} -p a --no-tests pass",
+                "cargo test --doc -p a",
+            ],
+        )
+
+    def test_rust_test_skips_doctests_only_when_told_to(self) -> None:
+        self.stub("cargo")
+        repo = self.scratch_repo("rust-test", "rust-test")
+
+        skipped = self.mise(repo, "run", "rust:test", RUST_DOCTESTS="false")
+        invalid = self.mise(repo, "run", "rust:test", RUST_DOCTESTS="no")
+
+        self.assertEqual(skipped.returncode, 0, skipped.stderr)
+        self.assertIn("doctests skipped", skipped.stdout + skipped.stderr)
+        self.assertNotEqual(invalid.returncode, 0)
+        self.assertNotIn("cargo test --doc", self.calls.read_text())
+
+    def test_rust_test_stops_before_doctests_when_nextest_fails(self) -> None:
+        path = self.bin / "cargo"
+        path.write_text(f'#!/bin/sh\necho "cargo $1" >> "{self.calls}"\nexit 100\n')
+        path.chmod(0o755)
+        repo = self.scratch_repo("rust-test", "rust-test")
+
+        result = self.mise(repo, "run", "rust:test")
+
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.calls.read_text().splitlines(), ["cargo nextest"])
 
 
 if __name__ == "__main__":

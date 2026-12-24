@@ -1,0 +1,6 @@
+# Rust tests with cargo-nextest, plus the doctests nextest does not run. The repository declares
+# "github:nextest-rs/nextest" in mise.toml; RUST_TEST_ARGS and RUST_DOCTEST_ARGS in [env] select what runs.
+
+["rust:test"]
+description = "Run Rust tests with nextest, then doctests"
+file = "mise-tasks/.shared/rust-test/test.sh"

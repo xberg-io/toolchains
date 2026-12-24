@@ -166,6 +166,7 @@ Repository specifics come from the environment with a default, never a repositor
 | `docs-site` | `docs:build`, `docs:serve` | `DOCS_DIR` |
 | `docs-snippets` | `docs:snippets:audit`, `docs:snippets:gaps` | alef snippets; `DOCS_DIR` |
 | `rust` | `rust:format`, `rust:clean` | Cargo workspace |
+| `rust-test` | `rust:test` | cargo-nextest, then `cargo test --doc` (see [Rust tests](#rust-tests)) |
 | `alef` | `alef:regenerate`, `alef:verify`, `alef:verify:strict`, `alef:snippets`, `e2e:generate` | alef-generated outputs |
 | `alef-bindings` | `alef:build`, `test:bindings` | alef language bindings |
 | `alef-publish` | `publish:{build,package,prepare,validate}` | alef release packaging |
@@ -211,11 +212,51 @@ repositories that do not define them and a set of their own would replace fewer 
 `docs:build:strict` (2/2), `docs:snippets:list` (3/3), `docs:snippets:list:lang` (2/2), `alef:docs` (2/2),
 `readme:generate` (2/2), `alef:format` (2/2), `alef:sync` (2/3), `version:set` (2/4), `rust:format:check` (3/4).
 
-Left out because the bodies diverge per repository: `rust:build`, `rust:test`, `rust:doc`, `rust:lint`,
+`rust-test` is the exception to the count: the org's test convention is one body, and repository differences go in
+`[env]`. It is separate from `rust`, so no repository gets it before it opts in.
+
+Left out because the bodies diverge per repository: `rust:build`, `rust:doc`, `rust:lint`,
 `docs:lint:links`, `docs:snippets:validate`, `docs:snippets:all`, `alef:generate`, `version:sync`, `setup`. Also
 left out: `default` (`mise tasks ls` in 9/9, nothing to maintain), `build` (5/10, a wrapper for the repository's own
 `rust:build`) and the per-language `elixir:*`, `go:*` and `ruby:*` tasks (two or three repositories, each tied to
 its package layout).
+
+## Rust tests
+
+`rust-test` runs `cargo nextest run`, then `cargo test --doc`, since nextest runs no doctests. The repository
+declares nextest in `mise.toml` with the baseline's table, `"github:nextest-rs/nextest" = { version = "…",
+version_prefix = "cargo-nextest-" }`, and selects what runs in `[env]`:
+
+```toml
+[env]
+RUST_TEST_ARGS = "--workspace --exclude mylib-py --features full,testkit"
+```
+
+The value is split on whitespace and passed to both commands; `RUST_DOCTEST_ARGS` replaces it for doctests.
+`cargo test --doc` fails when no selected package has a library target, so a repository with only binaries sets
+`RUST_DOCTESTS = "false"`.
+Arguments to `mise run rust:test --` go to nextest only.
+
+The org defaults ship as `mise-tasks/.shared/rust-test/nextest.toml` and load as a
+[tool config](https://nexte.st/docs/configuration/), beneath the repository's `.config/nextest.toml`: no retries, a
+test killed after 10 minutes, and a `ci` profile (`NEXTEST_PROFILE=ci`) that runs every test and writes
+`target/nextest/ci/junit.xml`. A script that calls nextest itself passes
+`--tool-config-file "org:$PWD/mise-tasks/.shared/rust-test/nextest.toml"`.
+
+nextest runs each test in its own process. `#[serial]` from `serial_test` and `RUST_TEST_THREADS` no longer keep
+tests apart, and `-- --test-threads=1` is rejected. Tests that share something outside the process (a database, a
+port, a browser, a file) need a test group in the repository's config:
+
+```toml
+[test-groups.database]
+max-threads = 1
+
+[[profile.default.overrides]]
+filter = "package(db) & kind(test)"
+test-group = "database"
+```
+
+A retry is a per-test override whose comment names the issue; nextest reports a test that passed on retry as flaky.
 
 ## Platform minimums
 

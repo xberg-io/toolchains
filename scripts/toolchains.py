@@ -479,7 +479,9 @@ def expected_shared_files(sets: list[TaskSet], config: TaskConfig, ref: str | No
         return {}
     files = {SHARED_TOML: (render_shared(sets, config.overrides, ref).encode("utf-8"), 0o644)}
     for task_set in sets:
-        files.update({path: (content, EXECUTABLE) for path, content in task_set.files.items()})
+        # A TOML file is data a task reads, not a file task. ~keep
+        modes = {path: 0o644 if path.endswith(".toml") else EXECUTABLE for path in task_set.files}
+        files.update({path: (content, modes[path]) for path, content in task_set.files.items()})
     listing = "".join(f"{path}\n" for path in sorted(files))
     header = "# Files scripts/toolchains.py sync wrote for task sets; it deletes them when no set ships them.\n"
     files[MANIFEST] = ((header + listing).encode("utf-8"), 0o644)
