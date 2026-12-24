@@ -2,8 +2,10 @@
 
 ["docs:snippets:audit"]
 description = "Audit snippet structure under the docs site"
+shell = "bash -c"
 run = 'alef snippets audit --snippets "${DOCS_DIR:-docs-site}/src/snippets"'
 
 ["docs:snippets:gaps"]
 description = "Report unreferenced snippets + missing language variants"
+shell = "bash -c"
 run = 'alef snippets gaps --snippets "${DOCS_DIR:-docs-site}/src/snippets" --docs "${DOCS_DIR:-docs-site}/src/content/docs"'

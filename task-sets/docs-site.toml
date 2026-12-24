@@ -2,8 +2,10 @@
 
 ["docs:build"]
 description = "Build documentation"
+shell = "bash -c"
 run = ['pnpm --dir "${DOCS_DIR:-docs-site}" install --frozen-lockfile', 'pnpm --dir "${DOCS_DIR:-docs-site}" build']
 
 ["docs:serve"]
 description = "Serve documentation locally with live reload"
+shell = "bash -c"
 run = ['pnpm --dir "${DOCS_DIR:-docs-site}" install', 'pnpm --dir "${DOCS_DIR:-docs-site}" dev']
