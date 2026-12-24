@@ -233,6 +233,8 @@ RUST_TEST_ARGS = "--workspace --exclude mylib-py --features full,testkit"
 ```
 
 The value is split on whitespace and passed to both commands; `RUST_DOCTEST_ARGS` replaces it for doctests.
+`cargo test --doc` fails when no selected package has a library target, so a repository with only binaries sets
+`RUST_DOCTESTS = "false"`.
 Arguments to `mise run rust:test --` go to nextest only.
 
 The org defaults ship as `mise-tasks/.shared/rust-test/nextest.toml` and load as a

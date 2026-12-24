@@ -921,6 +921,18 @@ class MiseValidatesTaskSetsTest(unittest.TestCase):
             ],
         )
 
+    def test_rust_test_skips_doctests_only_when_told_to(self) -> None:
+        self.stub("cargo")
+        repo = self.scratch_repo("rust-test", "rust-test")
+
+        skipped = self.mise(repo, "run", "rust:test", RUST_DOCTESTS="false")
+        invalid = self.mise(repo, "run", "rust:test", RUST_DOCTESTS="no")
+
+        self.assertEqual(skipped.returncode, 0, skipped.stderr)
+        self.assertIn("doctests skipped", skipped.stdout + skipped.stderr)
+        self.assertNotEqual(invalid.returncode, 0)
+        self.assertNotIn("cargo test --doc", self.calls.read_text())
+
     def test_rust_test_stops_before_doctests_when_nextest_fails(self) -> None:
         path = self.bin / "cargo"
         path.write_text(f'#!/bin/sh\necho "cargo $1" >> "{self.calls}"\nexit 100\n')
