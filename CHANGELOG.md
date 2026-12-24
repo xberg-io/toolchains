@@ -1,11 +1,16 @@
 # Changelog
 
-## [Unreleased]
+## [1.28.0] - 2026-12-24
 
 ### Added
 
 - `rust-test` task set: `rust:test` runs cargo-nextest and then the doctests, with the org nextest defaults shipped
-  as a tool config.
+  as a tool config. `RUST_DOCTESTS = "false"` skips the doctests in a repository with only binaries.
+
+### Changed
+
+- poly 0.39.0. It removes the pyrefly backend: a `poly.toml` with `[python-types] backend = "pyrefly"` now fails, and
+  ty is the only type checker. Ruby files are linted in-process by rbcop.
 
 ## [1.27.16] - 2026-12-24
 

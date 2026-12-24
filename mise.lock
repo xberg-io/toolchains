@@ -32,32 +32,32 @@ url_api = "https://api.github.com/repos/rhysd/actionlint/releases/assets/3849249
 provenance = "github-attestations"
 
 [[tools."github:Goldziher/poly"]]
-version = "0.38.0"
+version = "0.39.0"
 backend = "github:Goldziher/poly"
-specifiers = ["0.38.0"]
+specifiers = ["0.39.0"]
 
 [tools."github:Goldziher/poly"."platforms.linux-arm64"]
-checksum = "sha256:604b0b905800a8df059c75a27c47a9cac5ac1666401ae9a4da74b6f80d6e1e0d"
-url = "https://github.com/Goldziher/poly/releases/download/v0.38.0/poly-0.38.0-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/Goldziher/poly/releases/assets/852879875"
+checksum = "sha256:250edec67401707eb08d861b1a226c4c706019df2b247e440705e1851c3c4a74"
+url = "https://github.com/Goldziher/poly/releases/download/v0.39.0/poly-0.39.0-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/Goldziher/poly/releases/assets/934504742"
 provenance = "github-attestations"
 
 [tools."github:Goldziher/poly"."platforms.linux-x64"]
-checksum = "sha256:fe6a4db2d2f650ca2af513e476ca8a5f50b4f9e475b0bbdc48b2b988138bc79f"
-url = "https://github.com/Goldziher/poly/releases/download/v0.38.0/poly-0.38.0-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/Goldziher/poly/releases/assets/852897397"
+checksum = "sha256:4641a20333ffa861f434fea93255e2f7b8c6a91802b64155933283d559e44ee0"
+url = "https://github.com/Goldziher/poly/releases/download/v0.39.0/poly-0.39.0-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/Goldziher/poly/releases/assets/934511654"
 provenance = "github-attestations"
 
 [tools."github:Goldziher/poly"."platforms.macos-arm64"]
-checksum = "sha256:95396c70d70f34f5d3a1ec28b62782d708ec243e08085d90e12c713191411b26"
-url = "https://github.com/Goldziher/poly/releases/download/v0.38.0/poly-0.38.0-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/Goldziher/poly/releases/assets/852887006"
+checksum = "sha256:306e642feb721192ab1ae54050ae4a67233d10cd4023f1ab355cf3f923331a07"
+url = "https://github.com/Goldziher/poly/releases/download/v0.39.0/poly-0.39.0-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/Goldziher/poly/releases/assets/934506942"
 provenance = "github-attestations"
 
 [tools."github:Goldziher/poly"."platforms.windows-x64"]
-checksum = "sha256:46ad17558a62e86422267615634d49ff2a88b69dc6a79c5e652f03db6726c587"
-url = "https://github.com/Goldziher/poly/releases/download/v0.38.0/poly-0.38.0-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/Goldziher/poly/releases/assets/852876161"
+checksum = "sha256:4fca4c8589e4f83cb3135fcc96166da09f71320aa4a07230999e02539cf4102a"
+url = "https://github.com/Goldziher/poly/releases/download/v0.39.0/poly-0.39.0-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/Goldziher/poly/releases/assets/934514860"
 provenance = "github-attestations"
 
 [[tools.node]]
