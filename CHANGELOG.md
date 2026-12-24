@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.27.16] - 2026-12-24
+
+### Changed
+
+- alef 1.0.3.
+- The `plugin-runtime` task set tests Hermes with mcp 1.30.0 and PyYAML 6.0.5.
+
 ## [1.27.15] - 2026-12-23
 
 ### Changed
