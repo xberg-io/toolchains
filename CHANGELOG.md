@@ -7,6 +7,11 @@
 - alef 1.0.3.
 - The `plugin-runtime` task set tests Hermes with mcp 1.30.0 and PyYAML 6.0.5.
 
+### Fixed
+
+- The `docs-site` and `docs-snippets` tasks declare `shell = "bash -c"`. They use `${DOCS_DIR:-docs-site}`, which the
+  current mise reports as not portable to the default Windows shell.
+
 ## [1.27.15] - 2026-12-23
 
 ### Changed
