@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.29.0] - 2026-12-25
+
+### Changed
+
+- poly 0.40.0. `poly fmt` formats Ruby with rbcop when a `.rubocop.yml` governs the file and with rubyfmt
+  otherwise, so a repository needs no RuboCop of its own. rbcop's `convention` and `refactor` offences now fail
+  `poly lint`; `[lint.ruby.rbcop] fail_level = "warning"` keeps them as warnings.
+- rust 1.101.0, adrlint 0.5.5, sccache 0.23.0, opentofu 1.13.13 and aws-cli 2.44.8.
+
 ## [1.28.0] - 2026-12-24
 
 ### Added
