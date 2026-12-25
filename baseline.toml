@@ -29,7 +29,7 @@ rust = "1.101.0"
 # Org CLIs
 "github:Goldziher/poly" = "0.40.0"
 "github:Goldziher/adrlint" = "0.5.5"
-"github:xberg-io/alef" = "1.0.3"
+"github:xberg-io/alef" = "1.1.0"
 "github:Goldziher/gh-actions-updater" = "0.4.0"
 
 # Rust tooling
