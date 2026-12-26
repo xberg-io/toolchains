@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.30.0] - 2026-12-26
+
+### Changed
+
+- alef 1.2.0. Its changelog lists breaking changes since 1.0.3 in generated bindings, the C ABI and generated
+  `poly.toml` files; read it before regenerating.
+- pnpm 12.31.0 and poly 0.40.1.
+
 ## [1.29.0] - 2026-12-25
 
 ### Changed
