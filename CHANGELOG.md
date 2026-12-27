@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.31.0] - 2026-12-27
+
+### Changed
+
+- alef 1.3.1, the first published release of alef 1.3. Its 1.3.0 changelog lists breaking changes since 1.2.0 in the
+  C header and in the Swift, C# and Linux C FFI bindings; read it before regenerating.
+
 ## [1.30.0] - 2026-12-26
 
 ### Changed
