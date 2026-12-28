@@ -46,6 +46,12 @@
       "allowedVersions": "<4.0.10"
     },
     {
+      "description": "lychee 0.25.0 ships no aarch64-apple-darwin asset, so mise cannot lock macos-arm64; lift when a release has one",
+      "matchFileNames": ["baseline.toml"],
+      "matchDepNames": ["lychee", "github:lycheeverse/lychee", "aqua:lycheeverse/lychee"],
+      "allowedVersions": "<0.25.0"
+    },
+    {
       "description": "GitHub-release pins stay bare versions, compared as strings by the baseline and every repository",
       "matchDepNames": ["/^github:/"],
       "extractVersion": "^v?(?<version>.+)$"
