@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.32.0] - 2026-12-29
+
+### Changed
+
+- alef 1.5.0. The 1.4.0 and 1.5.0 changelogs list breaking changes since 1.3.1 in the Python bindings and stubs, the
+  C FFI trait bridges and their C#, Go, Java and Zig hosts, the e2e generators and the Rust API; read them before
+  regenerating.
+
 ## [1.31.0] - 2026-12-27
 
 ### Changed
