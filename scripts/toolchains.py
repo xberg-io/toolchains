@@ -47,7 +47,8 @@ import version_files  # noqa: E402
 
 RUST = "rust"
 # Registry aliases mise accepts for a baseline tool under another name.
-ALIASES = {"nodejs": "node", "golang": "go", "tofu": "opentofu"}
+# `poly` is the old repository name of polylint, so a pin under it is drift. ~keep
+ALIASES = {"nodejs": "node", "golang": "go", "tofu": "opentofu", "poly": "polylint"}
 # Tools no repository may pin, in any backend spelling, with the replacement.
 # alef's `[crates.swift] min_macos_version` and SWIFT_MIN_MACOS use the same name and form.
 PLATFORM_KEYS = {"min_macos_version": re.compile(r"\d+\.\d+")}
@@ -210,7 +211,7 @@ def load_baseline(baseline_path: Path) -> dict[str, Pin]:
 
 
 def short_name(name: str) -> str:
-    """`aqua:mikefarah/yq` -> `yq`, `github:Goldziher/poly` -> `poly`, `nodejs` -> `node`."""
+    """`aqua:mikefarah/yq` -> `yq`, `github:Goldziher/adrlint` -> `adrlint`, `nodejs` -> `node`."""
     bare = name.split(":", 1)[-1].rsplit("/", 1)[-1]
     return ALIASES.get(bare, bare)
 

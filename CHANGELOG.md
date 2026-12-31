@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.33.0] - 2026-12-31
+
+### Changed
+
+- poly moved to `polylint/polylint`, so its baseline key is now `github:polylint/polylint`; the version is unchanged.
+  Rename the pin in `mise.toml`, every `#MISE tools=` line and `[overrides]`, then run `mise lock`. `check` reports a
+  `github:Goldziher/poly` pin as drift.
+
 ## [1.32.0] - 2026-12-29
 
 ### Changed

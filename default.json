@@ -15,7 +15,7 @@
         "github:DevinR528/cargo-sort",
         "github:Goldziher/adrlint",
         "github:Goldziher/gh-actions-updater",
-        "github:Goldziher/poly",
+        "github:polylint/polylint",
         "github:bnjbvr/cargo-machete",
         "github:nextest-rs/nextest",
         "github:rust-cross/cargo-zigbuild",

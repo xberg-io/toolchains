@@ -187,6 +187,15 @@ class CheckTest(unittest.TestCase):
                 self.assertEqual(code, 1)
                 self.assertIn("spelled differently from the baseline", err)
 
+    def test_old_poly_repository_name_is_drift(self) -> None:
+        self.baseline.write_text('[tools]\npython = "3.13.18"\n"github:polylint/polylint" = "0.40.1"\n')
+        self.write("mise.toml", '[tools]\npython = "3.13.18"\n"github:Goldziher/poly" = "0.40.1"\n')
+
+        code, _, err = self.run_main()
+
+        self.assertEqual(code, 1)
+        self.assertIn("spelled differently from the baseline", err)
+
     def test_missing_table_options_are_drift(self) -> None:
         self.write("mise.toml", '[tools]\n"github:nextest-rs/nextest" = "0.9.149"\n')
 
