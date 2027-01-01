@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.34.0] - 2027-01-01
+
+### Changed
+
+- alef 1.6.0. It removes Intel macOS (`x86_64-apple-darwin`) support: loading a configuration that still asks for it
+  fails. The 1.6.0 changelog also lists other breaking changes since 1.5.0; read it before regenerating.
+- maven 3.10.3, nextest 0.9.155, opentofu 1.13.14 and aws-cli 2.44.11.
+
 ## [1.33.0] - 2026-12-31
 
 ### Changed
