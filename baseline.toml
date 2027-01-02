@@ -28,7 +28,7 @@ rust = "1.101.0"
 
 # Org CLIs
 "github:polylint/polylint" = "0.40.1"
-"github:Goldziher/adrlint" = "0.5.5"
+"github:Goldziher/adrlint" = "0.6.0"
 "github:xberg-io/alef" = "1.6.0"
 "github:Goldziher/gh-actions-updater" = "0.4.0"
 
